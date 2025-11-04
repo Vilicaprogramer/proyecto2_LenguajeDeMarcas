@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="plataforma">
+        <!-- CURSOS -->
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cursos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="curso" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="alumnos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="alumno" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="matriculas">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="matricula" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="evaluaciones">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="evaluacion" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="fecha_publicacion" type="xs:string"/>
+        </xs:complexType>
+    </xs:element>
+    <!-- CURSO --> 
+    <xs:element name="curso">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="titulo" type="xs:string"/>
+                <xs:element name="nivel" type="xs:string"/>
+                <xs:element name="modalidad" type="xs:string"/>
+                <xs:element name="horas" type="xs:integer" />
+                <!-- MODULOS -->
+                <xs:element name="modulos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <!-- MODULOS -->
+                            <xs:element name="modulo" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="nombre" type="xs:string"/>
+                                        <xs:element name="horas" type="xs:integer"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="clave" type="xs:ID" use="required"/>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>    
+            </xs:sequence>
+            <xs:attribute name="id" type="ID" use="required"/>
+            <xs:attribute name="codigo" type="xs:string" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <!-- ALUMNO -->
+    <xs:element name="alumno">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="xs:string"/>
+                <xs:element name="email" type="EMAIL"/>
+                <xs:element name="telefono" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="ID" use="required"/>
+            <xs:attribute name="nif" type="NIF" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <!-- MATRICULA -->
+    <xs:element name="matricula">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fecha_alta" type="xs:date"/>
+                <xs:element name="estado" type="ESTADO"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="ID" use="required"/>
+            <xs:attribute name="alumnoRef" type="xs:IDREF" use="required"/>
+            <xs:attribute name="cursoRef" type="xs:IDREF" use="optional"/>
+        </xs:complexType>
+    </xs:element>
+    <!-- EVALUACION -->
+    <xs:element name="evaluacion">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="instrumento" type="xs:string"/>
+                <xs:element name="convocatoria" type="xs:string"/>
+                <xs:element name="nota" type="NOTA"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="ID" use="required"/>
+            <xs:attribute name="matriculaRef" type="xs:IDREF" use="required"/>
+        </xs:complexType>
+    </xs:element>
+    <!-- RESTRICCIONES -->
+    <xs:simpleType name="ID">
+        <xs:restriction base="xs:ID">
+            <xs:pattern  value="[A-Z][A-Z][0-9][0-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NIF">
+        <xs:restriction base="xs:string">
+            <xs:pattern  value="[0-9]{8}[a-zA-Z]"/>
+        </xs:restriction>
+    </xs:simpleType> 
+    <xs:simpleType name="ESTADO">
+        <xs:restriction base="xs:string">
+            <xs:enumeration  value="Activa"/> 
+            <xs:enumeration  value="Inactiva"/>
+        </xs:restriction>
+    </xs:simpleType>   
+    <xs:simpleType name="NOTA">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value= "1"/> 
+            <xs:maxInclusive value= "10"/>  
+        </xs:restriction>
+    </xs:simpleType> 
+    <xs:simpleType name="EMAIL">
+        <xs:restriction base="xs:string">
+            <xs:pattern  value="[a-zA-Z._0-9]+@[a-zA-Z]+.[a-zA-Z]+"/>  
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

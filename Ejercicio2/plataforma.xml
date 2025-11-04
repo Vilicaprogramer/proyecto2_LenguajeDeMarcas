@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- <!DOCTYPE plataforma SYSTEM "plataforma.dtd"> -->
+<plataforma fecha_publicacion="19-02-1982" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="plataforma.xsd">
+    <cursos>
+        <curso  id="CU01" codigo="987896">
+            <titulo>Introducción a la Programación</titulo>
+            <nivel>Básico</nivel>
+            <modalidad>Online</modalidad>
+            <horas>40</horas>
+            <modulos>
+                <modulo clave="MO03">
+                    <nombre>Variables y Tipos de Datos</nombre>
+                    <horas>10</horas>
+                </modulo>
+            </modulos>
+        </curso>
+
+        <curso  id="CU02" codigo="987698">
+            <titulo>Desarrollo Web</titulo>
+            <nivel>Intermedio</nivel>
+            <modalidad>Presencial</modalidad>
+            <horas>60</horas>
+            <modulos>
+                <modulo clave="MO12">
+                    <nombre>HTML y CSS</nombre>
+                    <horas>15</horas>
+                </modulo>
+            </modulos>
+        </curso>
+    </cursos>
+    <alumnos>
+        <alumno id="AL01" nif="87683843G">
+            <nombre>Ana Torres</nombre>
+            <email>ana.torres@example.com</email>
+            <telefono>654987321</telefono>
+        </alumno>
+
+        <alumno id="AL02" nif="37397645H">
+            <nombre>Carlos Pérez</nombre>
+            <email>carlos.perez@example.com</email>
+            <telefono>612345678</telefono>
+        </alumno>
+    </alumnos>    
+    <matriculas>
+        <matricula id="MA01" alumnoRef="AL02" cursoRef="CU01">
+            <fecha_alta>2025-01-10</fecha_alta>
+            <estado>Activa</estado>
+        </matricula>
+    </matriculas>
+    <evaluaciones>
+        <evaluacion id="EV15" matriculaRef="MA01">
+            <instrumento>Examen Final</instrumento>
+            <convocatoria>Ordinaria</convocatoria>
+            <nota>8.5</nota>
+        </evaluacion>
+    </evaluaciones>
+</plataforma>
